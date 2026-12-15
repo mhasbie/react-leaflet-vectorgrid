@@ -13,8 +13,6 @@
 		},
 		"./package.json": "./package.json"
 	},
-	"unpkg": "./dist/react-leaflet-vectorgrid.min.js",
-	"jsdelivr": "./dist/react-leaflet-vectorgrid.min.js",
 	"files": [
 		"dist",
 		"README.md",
@@ -59,7 +57,6 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.65.1",
-		"@rollup/plugin-terser": "^1.1.0",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/react": "^16.3.0",

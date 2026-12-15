@@ -32,6 +32,10 @@ Serve the repository over HTTP to run the standalone example in a browser.
 npm install react-leaflet-vectorgrid leaflet react react-dom react-leaflet
 ```
 
+There is no UMD/global build. For browser use without a bundler, load the ESM
+bundle via an import map or an `+esm` CDN URL, as in the
+[standalone React-Leaflet v5 example](./example/react-leaflet-v5.html).
+
 ## Usage example
 
 ### React-Leaflet v3/v4/v5
