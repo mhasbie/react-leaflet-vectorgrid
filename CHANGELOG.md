@@ -1,6 +1,14 @@
 react-leaflet-vectorgrid Changelog
 =========================
 
+## 3.1.0 (2026-12-15)
+
+* Replace Babel, Jest, and Webpack with a Rollup build and Vitest unit tests.
+* Build ESM and CJS bundles and modernize package metadata (`type`, `exports`, `main`/`module`, `files`).
+* Breaking: remove the UMD bundles and the `unpkg`/`jsdelivr` package fields. Browser/CDN users should load the ESM bundle via an import map or an `+esm` CDN URL (see the standalone react-leaflet v5 example) instead of the `ReactLeafletVectorGrid` global.
+* Replace the webpack-based Playwright fixture build with an esbuild script.
+* Remove obsolete Babel, Webpack, and Jest configuration.
+
 ## 3.0.0 (2026-11-23)
 
 * Add React-Leaflet v3, v4, and v5 compatibility using hooks and `MapContainer` (#16).

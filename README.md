@@ -32,6 +32,10 @@ Serve the repository over HTTP to run the standalone example in a browser.
 npm install react-leaflet-vectorgrid leaflet react react-dom react-leaflet
 ```
 
+There is no UMD/global build. For browser use without a bundler, load the ESM
+bundle via an import map or an `+esm` CDN URL, as in the
+[standalone React-Leaflet v5 example](./example/react-leaflet-v5.html).
+
 ## Usage example
 
 ### React-Leaflet v3/v4/v5
@@ -142,8 +146,9 @@ required or supported by this component.
 
 ## Tests
 
-Install dependencies with `npm ci`. Install Playwright's Chromium browser once
-with `npx playwright install chromium`, then run:
+Install dependencies with `npm ci`. Unit tests run with Vitest and React Testing
+Library. Install Playwright's Chromium browser once with `npx playwright install chromium`,
+then run:
 
 ```bash
 npm run test:unit

@@ -1,17 +1,17 @@
-const { defineConfig } = require('@playwright/test');
+import { defineConfig } from '@playwright/test';
 
-module.exports = defineConfig({
+export default defineConfig({
 	testDir: './tests/e2e',
 	testMatch: '**/*.spec.js',
 	use: {
 		baseURL: 'http://127.0.0.1:4173',
 		browserName: 'chromium',
-		headless: true
+		headless: true,
 	},
 	webServer: {
-		command: 'npm run test:e2e:build && node tests/e2e/server.js',
+		command: 'npm run test:e2e:build && node tests/e2e/server.cjs',
 		url: 'http://127.0.0.1:4173',
 		reuseExistingServer: !process.env.CI,
-		timeout: 120000
-	}
+		timeout: 120000,
+	},
 });
