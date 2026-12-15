@@ -142,8 +142,9 @@ required or supported by this component.
 
 ## Tests
 
-Install dependencies with `npm ci`. Install Playwright's Chromium browser once
-with `npx playwright install chromium`, then run:
+Install dependencies with `npm ci`. Unit tests run with Vitest and React Testing
+Library. Install Playwright's Chromium browser once with `npx playwright install chromium`,
+then run:
 
 ```bash
 npm run test:unit

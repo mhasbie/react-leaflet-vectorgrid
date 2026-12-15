@@ -1,8 +1,7 @@
-/* global describe, expect, it, jest, afterEach */
-
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import React, { createRef } from 'react';
 import { act, render } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { MapContainer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import VectorGrid from '../src';
@@ -20,23 +19,23 @@ function createVectorGridLayer() {
 	const handlers = {};
 	const layer = new L.Layer();
 	Object.assign(layer, {
-		_createLayer: jest.fn(),
-		onAdd: jest.fn(),
-		onRemove: jest.fn(),
-		on: jest.fn(function (eventName, handler) {
+		_createLayer: vi.fn(),
+		onAdd: vi.fn(),
+		onRemove: vi.fn(),
+		on: vi.fn(function (eventName, handler) {
 			handlers[eventName] = handler;
 			return this;
 		}),
-		off: jest.fn(function () {
+		off: vi.fn(function () {
 			return this;
 		}),
-		remove: jest.fn(),
-		setFeatureStyle: jest.fn(),
-		resetFeatureStyle: jest.fn(),
-		bindTooltip: jest.fn(function () {
+		remove: vi.fn(),
+		setFeatureStyle: vi.fn(),
+		resetFeatureStyle: vi.fn(),
+		bindTooltip: vi.fn(function () {
 			return this;
 		}),
-		bindPopup: jest.fn(function () {
+		bindPopup: vi.fn(function () {
 			return this;
 		}),
 		handlers
@@ -46,14 +45,14 @@ function createVectorGridLayer() {
 
 describe('VectorGrid', () => {
 	afterEach(() => {
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 	});
 
 	it('renders a sliced VectorGrid and removes it on unmount', () => {
 		const layer = createVectorGridLayer();
-		const slicer = jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
-		const addLayer = jest.spyOn(L.Map.prototype, 'addLayer');
-		const removeLayer = jest.spyOn(L.Map.prototype, 'removeLayer');
+		const slicer = vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		const addLayer = vi.spyOn(L.Map.prototype, 'addLayer');
+		const removeLayer = vi.spyOn(L.Map.prototype, 'removeLayer');
 
 		const ref = createRef();
 		const { unmount } = render(
@@ -84,7 +83,7 @@ describe('VectorGrid', () => {
 	it('forwards slicer tolerance and recreates the layer when it changes', () => {
 		const firstLayer = createVectorGridLayer();
 		const secondLayer = createVectorGridLayer();
-		const slicer = jest.spyOn(L.vectorGrid, 'slicer')
+		const slicer = vi.spyOn(L.vectorGrid, 'slicer')
 			.mockReturnValueOnce(firstLayer)
 			.mockReturnValueOnce(secondLayer);
 		const renderMap = (tolerance) => (
@@ -110,7 +109,7 @@ describe('VectorGrid', () => {
 
 	it('creates a protobuf VectorGrid with tile options', () => {
 		const layer = createVectorGridLayer();
-		const protobuf = jest.spyOn(L.vectorGrid, 'protobuf').mockReturnValue(layer);
+		const protobuf = vi.spyOn(L.vectorGrid, 'protobuf').mockReturnValue(layer);
 
 		render(
 			<MapContainer {...mapOptions}>
@@ -142,14 +141,14 @@ describe('VectorGrid', () => {
 	it('disables feature pointer events when interactive is false', () => {
 		const createdFeature = {
 			options: {},
-			render: jest.fn(function () {
+			render: vi.fn(function () {
 				this._path = { style: {} };
 				return this;
 			})
 		};
 		const layer = createVectorGridLayer();
-		layer._createLayer = jest.fn(() => createdFeature);
-		jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		layer._createLayer = vi.fn(() => createdFeature);
+		vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
 
 		render(
 			<MapContainer {...mapOptions}>
@@ -192,7 +191,7 @@ describe('VectorGrid', () => {
 
 	it('looks up and clones features when idField is a function', () => {
 		const layer = createVectorGridLayer();
-		jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
 		const ref = createRef();
 		const idField = (feature) => feature.properties.name;
 
@@ -210,8 +209,8 @@ describe('VectorGrid', () => {
 
 	it('uses the style callback as the base style for sliced features', () => {
 		const layer = createVectorGridLayer();
-		const slicer = jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
-		const style = jest.fn(() => ({ fillColor: '#123456' }));
+		const slicer = vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		const style = vi.fn(() => ({ fillColor: '#123456' }));
 
 		render(
 			<MapContainer {...mapOptions}>
@@ -231,7 +230,7 @@ describe('VectorGrid', () => {
 	it('recreates the layer when props change and forwards imperative style calls', () => {
 		const firstLayer = createVectorGridLayer();
 		const secondLayer = createVectorGridLayer();
-		const slicer = jest.spyOn(L.vectorGrid, 'slicer')
+		const slicer = vi.spyOn(L.vectorGrid, 'slicer')
 			.mockReturnValueOnce(firstLayer)
 			.mockReturnValueOnce(secondLayer);
 		const ref = createRef();
@@ -255,10 +254,10 @@ describe('VectorGrid', () => {
 
 	it('does not recreate the layer when only event callbacks change', () => {
 		const layer = createVectorGridLayer();
-		const slicer = jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
-		const removeLayer = jest.spyOn(L.Map.prototype, 'removeLayer');
-		const firstClick = jest.fn();
-		const secondClick = jest.fn();
+		const slicer = vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		const removeLayer = vi.spyOn(L.Map.prototype, 'removeLayer');
+		const firstClick = vi.fn();
+		const secondClick = vi.fn();
 		const renderMap = (onClick) => (
 			<MapContainer {...mapOptions}>
 				<VectorGrid data={data} type="slicer" idField="name" onClick={onClick} />
@@ -285,9 +284,9 @@ describe('VectorGrid', () => {
 
 	it('forwards vector events and applies hover and active styles', () => {
 		const layer = createVectorGridLayer();
-		jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
-		const onClick = jest.fn();
-		const onMouseover = jest.fn();
+		vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		const onClick = vi.fn();
+		const onMouseover = vi.fn();
 
 		render(
 			<MapContainer {...mapOptions}>
@@ -329,9 +328,9 @@ describe('VectorGrid', () => {
 
 	it('deduplicates tiled callbacks from the same DOM event', () => {
 		const layer = createVectorGridLayer();
-		jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
-		const onClick = jest.fn();
-		const onMouseover = jest.fn();
+		vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		const onClick = vi.fn();
+		const onMouseover = vi.fn();
 
 		render(
 			<MapContainer {...mapOptions}>
@@ -378,7 +377,7 @@ describe('VectorGrid', () => {
 
 	it('resets hover and active styles when their clearing events fire', () => {
 		const layer = createVectorGridLayer();
-		jest.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
+		vi.spyOn(L.vectorGrid, 'slicer').mockReturnValue(layer);
 
 		render(
 			<MapContainer {...mapOptions}>
